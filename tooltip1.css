@@ -1,0 +1,160 @@
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family: "Segoe UI", sans-serif;
+}
+
+body{
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+.wrapper{
+    display:flex;
+    gap:40px;
+}
+
+.sidebar{
+    background:#ffffff;
+    border-radius:25px;
+    padding:25px;
+    display:flex;
+    flex-direction:column;
+    justify-content:space-between;
+    box-shadow:0 15px 40px rgba(0,0,0,0.1);
+}
+
+
+.sidebar.full{
+    width:270px;
+}
+
+.top{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:25px;
+}
+
+.logo i{
+    margin-right:8px;
+}
+
+.menu{
+    list-style:none;
+}
+
+.menu li{
+    padding:12px 15px;
+    border-radius:12px;
+    margin-bottom:12px;
+    cursor:pointer;
+    transition:0.3s ease;
+    display:flex;
+    align-items:center;
+    gap:12px;
+    color:#555;
+    position:relative;
+}
+
+.menu li:hover{
+    background:#f3f3f3;
+}
+
+.menu li.active{
+    background:linear-gradient(90deg,#7b2ff7,#a34df0);
+    color:#fff;
+}
+
+.dropdown .submenu{
+    max-height:0;
+    overflow:hidden;
+    transition:0.3s ease;
+    margin-left:35px;
+    list-style:none;
+}
+
+.dropdown:hover .submenu{
+    max-height:200px;
+    margin-top:10px;
+}
+
+.submenu li{
+    padding:8px 12px;
+    border-radius:10px;
+    margin-bottom:6px;
+    background:#f3f3f3;
+    font-size:14px;
+    transition:0.3s;
+}
+
+.submenu li:hover{
+    background:#e6e6e6;
+}
+
+.submenu .sub-active{
+    background:linear-gradient(90deg,blue,red);
+    color:#fff;
+}
+
+.bottom{
+    margin-top:20px;
+}
+
+.profile{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    margin-bottom:15px;
+}
+
+.profile img{
+    width:40px;
+    height:40px;
+    border-radius:50%;
+}
+
+.profile h4{
+    font-size:14px;
+}
+
+.profile p{
+    font-size:12px;
+    color:gray;
+}
+.sidebar.collapsed{
+    width:90px;
+    align-items:center;
+}
+
+.sidebar.collapsed .menu li{
+    justify-content:center;
+    position:relative;
+}
+
+.sidebar.collapsed .menu li i{
+    font-size:18px;
+}
+
+.sidebar.collapsed .menu li::after{
+    content:attr(data-title);
+    position:absolute;
+    left:70px;
+    background:#7b2ff7;
+    color:#fff;
+    padding:6px 10px;
+    border-radius:8px;
+    font-size:13px;
+    opacity:0;
+    transform:translateY(-50%);
+    top:50%;
+    transition:0.3s;
+    white-space:nowrap;
+}
+
+.sidebar.collapsed .menu li:hover::after{
+    opacity:1;
+}
